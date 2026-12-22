@@ -1,0 +1,53 @@
+# Virtual environments, Python caches and native builds
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Rendered media, recordings and historical project snapshots
+/output/
+/archive/
+*.mp4
+!/assets/eye.mp4
+*.mov
+*.mkv
+*.webm
+*.gif
+*.partial.*
+
+# Local calibration and inspection files
+/config/custom.json
+/config/custom.tmp
+/tests/assembly/
+/tests/inspection/
+/tests/living/
+/tests/sakura/
+node_modules/
+playwright-report/
+test-results/
+
+# Local tools, credentials and editor settings
+/.github/modernize/
+.vscode/
+.idea/
+.codex/
+.agents/
+.aws/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+*.swp
+.DS_Store
+Thumbs.db

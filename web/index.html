@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Aritri · Her eyes in code</title>
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<canvas id="distant" aria-hidden="true"></canvas>
+<canvas id="stage" aria-label="Animated ASCII portrait of Aritri's eyes. Press H for settings."></canvas>
+<canvas id="nearby" aria-hidden="true"></canvas>
+<aside id="panel" hidden>
+  <header><div><small>ASCII PORTRAIT</small><h1>Aritri</h1></div><button id="hide" aria-label="Hide controls">×</button></header>
+  <section id="look"><h2>Image</h2></section>
+  <section id="motion"><h2>Motion</h2></section>
+  <section id="play"><h2>Playback</h2></section>
+  <div class="actions">
+    <button id="blink">Blink <kbd>Space</kbd></button><button id="pause">Pause</button>
+    <button id="restart">Restart <kbd>R</kbd></button><button id="save">Save PNG <kbd>S</kbd></button>
+    <button id="full">Fullscreen <kbd>F</kbd></button><button id="calibrate">Adjust lids</button>
+  </div>
+  <footer><button id="reset">Reset settings</button><span id="info"></span></footer>
+</aside>
+<div id="editor" hidden>
+  <canvas id="trace"></canvas>
+  <div id="tools">
+    <span>Drag points vertically</span>
+    <select id="track" aria-label="Curve"><option value="1">Upper lid</option><option value="2">Lower lid</option><option value="3">Crease</option></select>
+    <button id="restore">Original</button><button id="back">Cancel</button><button id="apply">Apply</button>
+  </div>
+</div>
+<div id="status" role="status" hidden></div>
+</body></html>

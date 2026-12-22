@@ -1,0 +1,46 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME,args:['--disable-background-networking']});
+  try {
+    const page=await browser.newPage({viewport:{width:1280,height:720}});
+    const errors=[];
+    page.on('pageerror',e=>{errors.push(e.message); console.log(e.message)});
+    await page.goto(process.argv[2]||'http://127.0.0.1:8765/');
+    await page.waitForFunction(()=>document.querySelector('#info').textContent.includes('cells'));
+    const key=k=>page.keyboard.press(k);
+    const screen=name=>page.screenshot({path:'tests/living/web-'+name+'.png'});
+    const wait=ms=>page.waitForTimeout(ms);
+    const transform=()=>page.locator('#stage').evaluate(el=>el.style.transform);
+    await page.waitForFunction(()=>document.querySelector('#stage').style.transform.includes('scale(1)'));
+    const still=await transform();
+    await page.waitForFunction(t=>document.querySelector('#stage').style.transform!==t,still);
+    await wait(3500);
+    console.log('Camera',still,await transform());
+    await screen('right');
+    await key('p');
+    const stopped=await transform();
+    await wait(250);
+    assert.equal(stopped,await transform());
+    for(const k of ['p','g','m','c','h']) await key(k);
+    for(const id of ['camera','gaze']) assert.equal(await page.isChecked('#'+id),false);
+    await page.uncheck('#auto');
+    await page.uncheck('#shimmer');
+    await key('h');
+    await wait(2200);
+    assert.equal(still,await transform());
+    const crop=()=>page.locator('#stage').evaluate(el=>el.toDataURL().slice(-500000));
+    const base=await crop();
+    await key('ArrowLeft');
+    await wait(700);
+    await screen('left');
+    assert.ok(base!==await crop());
+    await wait(1700);
+    assert.ok(base===await crop());
+    await key('r');
+    await wait(200);
+    assert.equal(still,await transform());
+    assert.deepEqual(errors,[]);
+    console.log('Browser OK');
+  } finally {await browser.close();}
+})().catch(err=>{console.error(err);process.exitCode=1;});
