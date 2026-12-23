@@ -26,7 +26,7 @@ def layout(width,height):
 
 @lru_cache(maxsize=4)
 def letter_masks(size):
-    font = ImageFont.truetype('DejaVuSansMono.ttf',size*4)
+    font = ImageFont.truetype("C:Windows/Fonts/consolab.ttf",size*4)
     tile = 4*math.ceil(2*size/4)
     glyphs = {}
     for ch in set(MESSAGE)-set(' \n'):

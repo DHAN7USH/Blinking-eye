@@ -44,7 +44,7 @@ class Grid:
 def atlas(width=8, size=1., ramp=RAMP):
     height = round(width*1.75)
     # Build once at 4x resolution. Use a shared baseline, including punctuation.
-    font = ImageFont.truetype('DejaVuSansMono-Bold.ttf', round(width*6.5*size))
+    font = ImageFont.truetype("C:Windows/Fonts/consolab.ttf", round(width*6.5*size))
     masks = []
     for ch in ramp:
         im = Image.new("L", (width*4, height*4))
